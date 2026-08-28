@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Fire - Pro Menu V.VIP</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0b0b0e;
+            color: #ffffff;
+            font-family: 'Kanit', sans-serif, Arial;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background: #141419;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+            border: 1px solid #2a2a36;
+        }
+        h2 {
+            text-align: center;
+            color: #ff3b3b;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px rgba(255, 59, 59, 0.5);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 14px;
+            color: #b0b0b0;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 10px;
+            background: #1f1f28;
+            border: 1px solid #333342;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(to right, #ff3b3b, #ff7b00);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .error-msg {
+            color: #ff3333;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 10px;
+            min-height: 20px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        
+        /* หน้าที่ 2 (เมนูโปร) */
+        .menu-section {
+            margin-bottom: 15px;
+            background: #1b1b24;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #2a2a38;
+        }
+        .menu-title {
+            font-weight: bold;
+            color: #ff9900;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+        input[type="range"] {
+            width: 100%;
+            accent-color: #ff3b3b;
+            margin-top: 5px;
+        }
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 22px;
+        }
+        .switch input { 
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333;
+            transition: .3s;
+            border-radius: 22px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+        input:checked + .slider {
+            background-color: #ff3b3b;
+        }
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+        .admin-btn {
+            background: #333;
+            border: 1px dashed #ff9900;
+            color: #ff9900;
+            margin-top: 15px;
+        }
+        .back-btn {
+            background: #444;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <div id="loginPage">
+            <h2>LOGIN FREE FIRE VIP</h2>
+            <div class="form-group">
+                <label>ไอดี (ชื่อผู้ใช้)</label>
+                <input type="text" id="username" placeholder="กรอกไอดีที่แอดมินสร้างให้">
+            </div>
+            <div class="form-group">
+                <label>รหัสไอดี</label>
+                <input type="password" id="password" placeholder="กรอกรหัสผ่าน">
+            </div>
+            <button class="btn" onclick="checkLogin()">ตกลง</button>
+            <div id="errorText" class="error-msg"></div>
+        </div>
+
+        <div id="menuPage" class="hidden">
+            <h2>🔥 MENU HACK VIP 🔥</h2>
+            
+            <div class="menu-section">
+                <div class="control-row">
+                    <span>จอไว (<span id="fovValue">50</span>%)</span>
+                </div>
+                <input type="range" id="fovSlider" min="1" max="100" value="50" oninput="updateFov(this.value)">
+            </div>
+
+            <div class="menu-section">
+                <div class="control-row">
+                    <span>ล็อกหัว 50%</span>
+                    <label class="switch">
+                        <input type="checkbox" id="lockHead">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="control-row">
+                    <span>กันแบน (ระบบซ่อนตัว)</span>
+                    <label class="switch">
+                        <input type="checkbox" id="antiBan">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="control-row">
+                    <span>หลบกระสุน 60%</span>
+                    <label class="switch">
+                        <input type="checkbox" id="dodgeBullet">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="menu-title">รุ่นโทรศัพท์ (เลือกได้ 1 อันเท่านั้น)</div>
+                <div class="control-row" onclick="selectDevice('ios')" style="cursor:pointer;">
+                    <span>IOS</span>
+                    <label class="switch" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="devIos" onchange="handleDevice('ios')">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="control-row" onclick="selectDevice('pc')" style="cursor:pointer; margin-top: 10px;">
+                    <span>PC (Emulator)</span>
+                    <label class="switch" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="devPc" onchange="handleDevice('pc')">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="control-row" onclick="selectDevice('android')" style="cursor:pointer; margin-top: 10px;">
+                    <span>Android</span>
+                    <label class="switch" onclick="event.stopPropagation()">
+                        <input type="checkbox" id="devAndroid" onchange="handleDevice('android')">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <button id="adminButton" class="btn admin-btn hidden" onclick="goToAdmin()">ไปหลังบ้าน (Admin)</button>
+            <button class="btn back-btn" onclick="logout()">ออกจากระบบ</button>
+        </div>
+
+        <div id="adminPage" class="hidden">
+            <h2>⚙️ แผงควบคุมหลังบ้าน</h2>
+            <p style="text-align: center; color: #00ff66;">ยินดีต้อนรับท่านเจ้าของเว็บ (แอดมิน)</p>
+            <p style="font-size: 14px; color: #aaa; text-align: center;">ส่วนนี้เอาไว้จัดการเพิ่ม/ลบไอดี หรือตั้งค่าระบบในอนาคต</p>
+            <button class="btn" onclick="backToMenu()">กลับหน้าโปร</button>
+        </div>
+
+    </div>
+
+    <script>
+        // จำลองรายชื่อผู้ใช้ที่อนุมัติแล้ว (คุณสามารถเพิ่มไอดีอื่น ๆ ได้ตรงนี้)
+        const allowedUsers = {
+            "player01": "1234",
+            "noobkiller": "5678",
+            "prothai": "9999"
+        };
+
+        function checkLogin() {
+            const user = document.getElementById("username").value.trim();
+            const pass = document.getElementById("password").value.trim();
+            const errorText = document.getElementById("errorText");
+
+            // ตรวจสอบรหัสแอดมินพิเศษ
+            if (user === "qwe" && pass === "qwe") {
+                document.getElementById("loginPage").classList.add("hidden");
+                document.getElementById("menuPage").classList.remove("hidden");
+                document.getElementById("adminButton").classList.remove("hidden"); // แสดงปุ่มไปหลังบ้าน
+                return;
+            }
+
+            // ตรวจสอบไอดีทั่วไป
+            if (allowedUsers[user] && allowedUsers[user] === pass) {
+                document.getElementById("loginPage").classList.add("hidden");
+                document.getElementById("menuPage").classList.remove("hidden");
+                document.getElementById("adminButton").classList.add("hidden"); // ซ่อนปุ่มหลังบ้านสำหรับคนทั่วไป
+            } else {
+                errorText.innerText = "รหัสผิดหรือถูกลบ";
+            }
+        }
+
+        // อัปเดตตัวเลขจอไว
+        function updateFov(val) {
+            document.getElementById("fovValue").innerText = val;
+        }
+
+        // ระบบเลือกอุปกรณ์ (เปิดได้อันเดียว และกดที่หัวข้อหรือสวิตช์ก็ได้)
+        function selectDevice(type) {
+            document.getElementById("devIos").checked = (type === 'ios');
+            document.getElementById("devPc").checked = (type === 'pc');
+            document.getElementById("devAndroid").checked = (type === 'android');
+        }
+
+        function handleDevice(type) {
+            if(document.getElementById("dev" + type.charAt(0).toUpperCase() + type.slice(1)).checked) {
+                selectDevice(type);
+            }
+        }
+
+        // ไปหน้าหลังบ้าน
+        function goToAdmin() {
+            document.getElementById("menuPage").classList.add("hidden");
+            document.getElementById("adminPage").classList.remove("hidden");
+        }
+
+        // กลับจากหลังบ้านมาหน้าเมนู
+        function backToMenu() {
+            document.getElementById("adminPage").classList.add("hidden");
+            document.getElementById("menuPage").classList.remove("hidden");
+        }
+
+        // ออกจากระบบ
+        function logout() {
+            document.getElementById("username").value = "";
+            document.getElementById("password").value = "";
+            document.getElementById("errorText").innerText = "";
+            document.getElementById("menuPage").classList.add("hidden");
+            document.getElementById("adminPage").classList.add("hidden");
+            document.getElementById("loginPage").classList.remove("hidden");
+        }
+    </script>
+
+</body>
+  </html>
+  
